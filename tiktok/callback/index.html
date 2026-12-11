@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Connecting… · Lao Tham</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <h1>Connecting your TikTok account…</h1>
+  <p id="msg">Taking you back to Lao Tham on your computer.</p>
+</main>
+<script>
+// TikTok returns here (it accepts only https addresses); the app itself runs on the creator's computer, so the
+// browser is sent on to it with TikTok's own reply fields and nothing else.
+(function () {
+  var APP = "http://localhost:3000/api/oauth/tiktok/callback";
+  var KEYS = ["code", "scopes", "state", "error", "error_description"];
+  var src = new URLSearchParams(location.search), out = new URLSearchParams();
+  KEYS.forEach(function (k) { if (src.has(k)) out.set(k, src.get(k).slice(0, 2000)); });
+  if (!out.has("state")) { document.getElementById("msg").textContent = "Nothing to do here: start from Connect in Lao Tham."; return; }
+  location.replace(APP + "?" + out.toString());
+})();
+</script>
+</body>
+</html>
